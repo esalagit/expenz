@@ -80,7 +80,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                               onTap: () {
                                 _controller.animateToPage(
                                   _controller.page!.toInt() + 1,
-                                  duration: Duration(microseconds: 400),
+                                  duration: Duration(seconds: 1),
                                   curve: Curves.easeInOut,
                                 );
                               },
