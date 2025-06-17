@@ -24,11 +24,13 @@ class SharedOnboardingScreen extends StatelessWidget {
           SizedBox(height: 10),
           Text(
             title,
+            textAlign: TextAlign.center,
             style: TextStyle(fontSize: 30, fontWeight: FontWeight.bold),
           ),
           SizedBox(height: 10),
           Text(
             description,
+            textAlign: TextAlign.center,
             style: TextStyle(
               fontSize: 16,
               fontWeight: FontWeight.w600,
