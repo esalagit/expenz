@@ -59,6 +59,7 @@ class _UserDataScreenState extends State<UserDataScreen> {
                           if (value!.isEmpty) {
                             return "Please Enter Your UserName";
                           }
+                          return null;
                         },
                         controller: _userNameController,
                         decoration: InputDecoration(
@@ -76,6 +77,7 @@ class _UserDataScreenState extends State<UserDataScreen> {
                           if (value!.isEmpty) {
                             return "Please Enter Your Email";
                           }
+                          return null;
                         },
                         decoration: InputDecoration(
                           hintText: "Email",
@@ -92,6 +94,7 @@ class _UserDataScreenState extends State<UserDataScreen> {
                           if (value!.isEmpty) {
                             return "Please Enter Your Password";
                           }
+                          return null;
                         },
                         obscureText: true,
 
@@ -111,6 +114,7 @@ class _UserDataScreenState extends State<UserDataScreen> {
                           if (value!.isEmpty) {
                             return "Please Conform Your Password";
                           }
+                          return null;
                         },
                         obscureText: true,
                         decoration: InputDecoration(
