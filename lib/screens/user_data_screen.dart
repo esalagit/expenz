@@ -156,14 +156,14 @@ class _UserDataScreenState extends State<UserDataScreen> {
                       GestureDetector(
                         onTap: () async {
                           if (_formKey.currentState!.validate()) {
-                            String userName = _userNameController.text;
+                            String username = _userNameController.text;
                             String email = _emailController.text;
                             String password = _passwordController.text;
                             String conformPassword =
                                 _conformPasswordController.text;
 
                             await UserServices.storeUserDetails(
-                              userName: userName,
+                              username: username,
                               email: email,
                               password: password,
                               conformPassword: conformPassword,

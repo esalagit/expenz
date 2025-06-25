@@ -1,5 +1,5 @@
 import 'package:expenz/screens/main_screen.dart';
-import 'package:expenz/screens/onboarding_screen.dart';
+import 'package:expenz/screens/onboarding/onboarding_screen.dart';
 import 'package:flutter/material.dart';
 
 class Wrapper extends StatefulWidget {
