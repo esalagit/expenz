@@ -36,4 +36,28 @@ class Expenz {
     required this.time,
     required this.description,
   });
+
+  Map<String, dynamic> toJSON() {
+    return {
+      "id": id,
+      "title": title,
+      "amount": amount,
+      "category": category.index,
+      "date": date.toIso8601String(),
+      "time": time.toIso8601String(),
+      "description": description,
+    };
+  }
+
+  factory Expenz.fromJSON(Map<String, dynamic> json) {
+    return Expenz(
+      id: json["id"],
+      title: json["title"],
+      amount: json["amount"],
+      category: ExpenzCategory.values[json["category"]],
+      date: DateTime.parse(json["date"]),
+      time: DateTime.parse(json["time"]),
+      description: json["description"],
+    );
+  }
 }
