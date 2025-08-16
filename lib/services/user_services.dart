@@ -20,9 +20,11 @@ class UserServices {
       await prefs.setString("username", username);
       await prefs.setString("email", email);
 
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text("User name and Email Stroed Succecfully")),
-      );
+      if (context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text("User name and Email Stroed Succecfully")),
+        );
+      }
     } catch (err) {
       err.toString();
     }

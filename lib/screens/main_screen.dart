@@ -1,9 +1,11 @@
 import 'package:expenz/constans/colors.dart';
+import 'package:expenz/models/expenz_model.dart';
 import 'package:expenz/screens/add_new_page.dart';
 import 'package:expenz/screens/budget_page.dart';
 import 'package:expenz/screens/home_page.dart';
 import 'package:expenz/screens/profile_page.dart';
 import 'package:expenz/screens/transaction_page.dart';
+import 'package:expenz/services/expenz_service.dart';
 import 'package:flutter/material.dart';
 
 class MainScreen extends StatefulWidget {
@@ -14,13 +16,42 @@ class MainScreen extends StatefulWidget {
 }
 
 class _MainScreenState extends State<MainScreen> {
-  int _currentIndex = 2;
+  int _currentIndex = 0;
+  List<Expenz> expenzList = [];
+
+  //function to fetch expenses
+  void fetchAllExpenses() async {
+    List<Expenz> loadedExpenses = await ExpenzService().loadExpenzes();
+    setState(() {
+      expenzList = loadedExpenses;
+    });
+  }
+
+  //fuction to add a new expense
+
+  void addNewExpense(Expenz newExpenz) {
+    ExpenzService().saveExpenzes(newExpenz, context);
+
+    //update the list of expenz
+
+    expenzList.add(newExpenz);
+  }
+
+  @override
+  void initState() {
+    super.initState();
+
+    setState(() {
+      fetchAllExpenses();
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     final List<Widget> pages = [
       HomePage(),
       TransactionPage(),
-      AddNewPage(),
+      AddNewPage(addExpenz: addNewExpense),
       BudgetPage(),
       ProfilePage(),
     ];

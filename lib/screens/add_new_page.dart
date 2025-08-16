@@ -2,12 +2,14 @@ import 'package:expenz/constans/colors.dart';
 import 'package:expenz/constans/constans.dart';
 import 'package:expenz/models/expenz_model.dart';
 import 'package:expenz/models/income_model.dart';
+import 'package:expenz/services/expenz_service.dart';
 import 'package:expenz/widgets/custom_button.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
 class AddNewPage extends StatefulWidget {
-  const AddNewPage({super.key});
+  final Function(Expenz) addExpenz;
+  const AddNewPage({super.key, required this.addExpenz});
 
   @override
   State<AddNewPage> createState() => _AddNewPageState();
@@ -241,7 +243,6 @@ class _AddNewPageState extends State<AddNewPage> {
                           ),
                           SizedBox(height: 30),
                           TextFormField(
-                            keyboardType: TextInputType.number,
                             controller: _amountController,
                             decoration: InputDecoration(
                               hintText: "Amount",
@@ -383,9 +384,33 @@ class _AddNewPageState extends State<AddNewPage> {
                           SizedBox(height: 10),
                           Divider(color: kLightGrey, thickness: 5),
                           SizedBox(height: 10),
-                          CustomButton(
-                            btnText: "Add",
-                            btnColor: _selectedMethod == 0 ? kRed : kGreen,
+
+                          GestureDetector(
+                            onTap: () async {
+                              //save the expenz or income data into shared pref
+
+                              List<Expenz> loadedExpenses =
+                                  await ExpenzService().loadExpenzes();
+
+                              //create the expenz to store
+
+                              Expenz expenz = Expenz(
+                                id: loadedExpenses.length + 1,
+                                title: _titleController.text,
+                                amount: double.parse(_amountController.text),
+                                category: _expenzCategory,
+                                date: _selectedDate,
+                                time: _selectedTime,
+                                description: _descriptionController.text,
+                              );
+
+                              //add expenz
+                              widget.addExpenz(expenz);
+                            },
+                            child: CustomButton(
+                              btnText: "Add",
+                              btnColor: _selectedMethod == 0 ? kRed : kGreen,
+                            ),
                           ),
                         ],
                       ),
