@@ -1,11 +1,13 @@
 import 'package:expenz/constans/colors.dart';
 import 'package:expenz/models/expenz_model.dart';
+import 'package:expenz/models/income_model.dart';
 import 'package:expenz/screens/add_new_page.dart';
 import 'package:expenz/screens/budget_page.dart';
 import 'package:expenz/screens/home_page.dart';
 import 'package:expenz/screens/profile_page.dart';
 import 'package:expenz/screens/transaction_page.dart';
 import 'package:expenz/services/expenz_service.dart';
+import 'package:expenz/services/income_service.dart';
 import 'package:flutter/material.dart';
 
 class MainScreen extends StatefulWidget {
@@ -18,12 +20,22 @@ class MainScreen extends StatefulWidget {
 class _MainScreenState extends State<MainScreen> {
   int _currentIndex = 0;
   List<Expenz> expenzList = [];
+  List<Income> incomeList = [];
 
   //function to fetch expenses
   void fetchAllExpenses() async {
     List<Expenz> loadedExpenses = await ExpenzService().loadExpenzes();
     setState(() {
       expenzList = loadedExpenses;
+    });
+  }
+
+  //function to fetch incomes
+
+  void fetchAllIncomes() async {
+    List<Income> loadedIncomes = await IncomeService().loadIncomes();
+    setState(() {
+      incomeList = loadedIncomes;
     });
   }
 
@@ -34,7 +46,21 @@ class _MainScreenState extends State<MainScreen> {
 
     //update the list of expenz
 
-    expenzList.add(newExpenz);
+    setState(() {
+      expenzList.add(newExpenz);
+    });
+  }
+
+  //fuction to add a new income
+
+  void addNewIncome(Income newIncome) {
+    IncomeService().saveIncome(newIncome, context);
+
+    //update the list of income
+
+    setState(() {
+      incomeList.add(newIncome);
+    });
   }
 
   @override
@@ -43,6 +69,7 @@ class _MainScreenState extends State<MainScreen> {
 
     setState(() {
       fetchAllExpenses();
+      fetchAllIncomes();
     });
   }
 
@@ -51,7 +78,7 @@ class _MainScreenState extends State<MainScreen> {
     final List<Widget> pages = [
       HomePage(),
       TransactionPage(),
-      AddNewPage(addExpenz: addNewExpense),
+      AddNewPage(addExpenz: addNewExpense, addIncome: addNewIncome),
       BudgetPage(),
       ProfilePage(),
     ];

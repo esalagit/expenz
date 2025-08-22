@@ -3,13 +3,19 @@ import 'package:expenz/constans/constans.dart';
 import 'package:expenz/models/expenz_model.dart';
 import 'package:expenz/models/income_model.dart';
 import 'package:expenz/services/expenz_service.dart';
+import 'package:expenz/services/income_service.dart';
 import 'package:expenz/widgets/custom_button.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
 class AddNewPage extends StatefulWidget {
   final Function(Expenz) addExpenz;
-  const AddNewPage({super.key, required this.addExpenz});
+  final Function(Income) addIncome;
+  const AddNewPage({
+    super.key,
+    required this.addExpenz,
+    required this.addIncome,
+  });
 
   @override
   State<AddNewPage> createState() => _AddNewPageState();
@@ -389,24 +395,60 @@ class _AddNewPageState extends State<AddNewPage> {
                             onTap: () async {
                               //save the expenz or income data into shared pref
 
-                              List<Expenz> loadedExpenses =
-                                  await ExpenzService().loadExpenzes();
+                              //expenz
 
-                              //create the expenz to store
+                              if (_selectedMethod == 0) {
+                                List<Expenz> loadedExpenses =
+                                    await ExpenzService().loadExpenzes();
 
-                              Expenz expenz = Expenz(
-                                id: loadedExpenses.length + 1,
-                                title: _titleController.text,
-                                amount: double.parse(_amountController.text),
-                                category: _expenzCategory,
-                                date: _selectedDate,
-                                time: _selectedTime,
-                                description: _descriptionController.text,
-                              );
+                                //create the expenz to store
 
-                              //add expenz
-                              widget.addExpenz(expenz);
+                                Expenz expenz = Expenz(
+                                  id: loadedExpenses.length + 1,
+                                  title: _titleController.text,
+                                  amount: double.parse(_amountController.text),
+                                  category: _expenzCategory,
+                                  date: _selectedDate,
+                                  time: _selectedTime,
+                                  description: _descriptionController.text,
+                                );
+
+                                //add expenz
+                                widget.addExpenz(expenz);
+
+                                //clear the text fields
+
+                                _titleController.clear();
+                                _amountController.clear();
+                                _descriptionController.clear();
+                              } else {
+                                //load incomes
+
+                                List<Income> loadedIncomes =
+                                    await IncomeService().loadIncomes();
+                                //create the income to store
+
+                                Income income = Income(
+                                  id: loadedIncomes.length + 1,
+                                  title: _titleController.text,
+                                  amount: double.parse(_amountController.text),
+                                  category: _incomeCategory,
+                                  date: _selectedDate,
+                                  time: _selectedTime,
+                                  description: _descriptionController.text,
+                                );
+
+                                //add Income
+                                widget.addIncome(income);
+
+                                //clear the text fields
+
+                                _titleController.clear();
+                                _amountController.clear();
+                                _descriptionController.clear();
+                              }
                             },
+
                             child: CustomButton(
                               btnText: "Add",
                               btnColor: _selectedMethod == 0 ? kRed : kGreen,

@@ -6,12 +6,12 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 class ExpenzService {
   //expenz save wena list eka
-  List<Expenz> expensesList = [];
+  // List<Expenz> expensesList = [];
 
   //shared pref wala data save karanne key value lesa nisa ehi key eka hada ganeema
   static const String _expenzKey = 'expenzes';
 
-  //save the expenz to shared preferance
+  //save the expenz in shared preferance
   Future<void> saveExpenzes(Expenz expense, BuildContext context) async {
     try {
       SharedPreferences prefs = await SharedPreferences.getInstance();
