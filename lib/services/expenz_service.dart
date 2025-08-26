@@ -75,4 +75,60 @@ class ExpenzService {
     }
     return loadedExpenses;
   }
+
+  //delete expense from shared preferrance using id
+
+  Future<void> deleteExpenz(int id, BuildContext context) async {
+    try {
+      SharedPreferences prefs = await SharedPreferences.getInstance();
+      List<String>? existingExpenses = prefs.getStringList(_expenzKey);
+
+      //convert to expense String List to expenz object List
+
+      // create empty expenz object type list
+
+      List<Expenz> exsistingExpenzObject = [];
+
+      if (existingExpenses != null) {
+        exsistingExpenzObject =
+            existingExpenses
+                .map((e) => Expenz.fromJSON(json.decode(e)))
+                .toList();
+
+        //remove the expenz using id into removeWhere method
+
+        exsistingExpenzObject.removeWhere((expense) => expense.id == id);
+
+        //convert exsistingExpenxObject List to String Type List and it inisialize to updated expenses list
+
+        List<String> updatedexpensesList =
+            exsistingExpenzObject.map((e) => json.encode(e.toJSON())).toList();
+
+        //save in shared preferance
+
+        await prefs.setStringList(_expenzKey, updatedexpensesList);
+
+        //show snackbar
+
+        if (context.mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text("Expenz delete successfully"),
+              duration: Duration(seconds: 2),
+            ),
+          );
+        }
+      }
+    } catch (error) {
+      print(error.toString());
+      if (context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text("Error Deleting Expenz"),
+            duration: Duration(seconds: 2),
+          ),
+        );
+      }
+    }
+  }
 }
