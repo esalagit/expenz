@@ -78,14 +78,31 @@ class _MainScreenState extends State<MainScreen> {
   void removeExpenz(Expenz expenses) {
     ExpenzService().deleteExpenz(expenses.id, context);
 
-    expenzList.remove(expenses);
+    setState(() {
+      expenzList.remove(expenses);
+    });
+  }
+
+  //function to remove a income
+
+  void removeIncome(Income income) {
+    IncomeService().deleteIncome(income.id, context);
+
+    setState(() {
+      incomeList.remove(income);
+    });
   }
 
   @override
   Widget build(BuildContext context) {
     final List<Widget> pages = [
-      TransactionPage(expensesList: expenzList, onDismissedExpenz: removeExpenz),
       HomePage(),
+      TransactionPage(
+        expensesList: expenzList,
+        onDismissedExpenz: removeExpenz,
+        incomeList: incomeList,
+        onDismissedIncome: removeIncome,
+      ),
 
       AddNewPage(addExpenz: addNewExpense, addIncome: addNewIncome),
       BudgetPage(),

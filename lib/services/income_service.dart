@@ -6,7 +6,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 class IncomeService {
   //shared pref wala data save karanne key value lesa nisa ehi key eka hada ganeema
-  static const String _incomeKey = 'income';
+  static const String _incomeKey = 'incomes';
 
   //save the income in shared preferance
 
@@ -74,5 +74,61 @@ class IncomeService {
           exsistingIncomes.map((e) => Income.fromJSON(json.decode(e))).toList();
     }
     return loadedIncomes;
+  }
+
+  //delete income from shared preferrance using id
+
+  Future<void> deleteIncome(int id, BuildContext context) async {
+    try {
+      SharedPreferences prefs = await SharedPreferences.getInstance();
+      List<String>? exsistingIncomes = prefs.getStringList(_incomeKey);
+
+      //convert to income String List to income object List
+
+      // create empty income object type list
+
+      List<Income> exsistingIncomeObject = [];
+
+      if (exsistingIncomes != null) {
+        exsistingIncomeObject =
+            exsistingIncomes
+                .map((e) => Income.fromJSON(json.decode(e)))
+                .toList();
+
+        //remove the income using id into removeWhere method
+
+        exsistingIncomeObject.removeWhere((income) => income.id == id);
+
+        //convert exsistingincomeObject List to String Type List and it inisialize to updated income list
+
+        List<String> updatedincomeList =
+            exsistingIncomeObject.map((e) => json.encode(e.toJSON())).toList();
+
+        //save in shared preferance
+
+        await prefs.setStringList(_incomeKey, updatedincomeList);
+
+        //show snackbar
+
+        if (context.mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text("Income delete successfully"),
+              duration: Duration(seconds: 2),
+            ),
+          );
+        }
+      }
+    } catch (error) {
+      print(error.toString());
+      if (context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text("Error Deleting Income"),
+            duration: Duration(seconds: 2),
+          ),
+        );
+      }
+    }
   }
 }

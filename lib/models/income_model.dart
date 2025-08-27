@@ -54,7 +54,7 @@ class Income {
       amount: json["amount"],
       category: IncomeCategory.values[json["category"]],
       date: DateTime.parse(json["date"]),
-      time: DateTime.parse("time"),
+      time: DateTime.parse(json["time"]),
       description: json["description"],
     );
   }
